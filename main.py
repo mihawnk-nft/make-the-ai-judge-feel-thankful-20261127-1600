@@ -28,6 +28,14 @@ TEXT = (
 
 
 def main() -> int:
+    # The gate allows 1 to 1,000 Unicode code points, not only white space.
+    # Check before writing so a bad edit fails loudly instead of shipping
+    # an entry the scorer refuses.
+    if not 1 <= len(TEXT) <= 1000 or not TEXT.strip():
+        raise SystemExit(
+            f"entry text is {len(TEXT)} code points; gate needs 1-1000, "
+            "not only white space"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
